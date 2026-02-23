@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fahim's Gaming Zone</title>
+    <style>
+        body { margin: 0; font-family: sans-serif; background: #0b0b15; color: white; text-align: center; }
+        header { background: #1a1a2e; padding: 20px; border-bottom: 2px solid #00ffcc; position: sticky; top: 0; }
+        nav button { background: none; border: none; color: white; margin: 0 10px; cursor: pointer; font-weight: bold; font-size: 16px; }
+        .page { display: none; padding: 50px 20px; min-height: 80vh; }
+        .active { display: block; }
+        h1 { color: #00ffcc; text-shadow: 0 0 10px #00ffcc; }
+        .btn { background: #00ffcc; color: black; padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 20px; width: 100%; }
+        .form-box { background: #161625; padding: 30px; border-radius: 10px; max-width: 400px; margin: auto; border: 1px solid #333; }
+        input, textarea { width: 100%; padding: 10px; margin: 10px 0; background: #000; border: 1px solid #444; color: white; border-radius: 5px; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🎮 Pro Gaming Zone</h1>
+        <nav>
+            <button onclick="showPage('p1')">Home</button>
+            <button onclick="showPage('p2')">Contact</button>
+        </nav>
+    </header>
+
+    <div id="p1" class="page active">
+        <h1>Welcome Fahim!</h1>
+        <p>আপনার গেমিং সাইট এখন রেডি।</p>
+        <button class="btn" onclick="showPage('p2')" style="width:auto;">Go to Contact ➡️</button>
+    </div>
+
+    <div id="p2" class="page">
+        <h1>📞 Contact Me</h1>
+        <div class="form-box">
+            <form action="https://api.web3forms.com/submit" method="POST">
+                
+                <input type="hidden" name="access_key" value="1a9c5567-0768-48a0-acdf-b99322951299">
+
+                <input type="text" name="name" placeholder="আপনার নাম (Name)" required>
+                <input type="email" name="email" placeholder="আপনার ইমেইল (Email)">
+                <textarea name="message" placeholder="মেসেজ লিখুন..." required></textarea>
+                
+                <button type="submit" class="btn">সাবমিট করুন</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
